@@ -1,0 +1,16 @@
+/home/naski/intellijProjects/lab/lab/src/main/java/mk/ukim/finki/wp/lab/LabApplication.java
+/home/naski/intellijProjects/lab/lab/src/main/java/mk/ukim/finki/wp/lab/bootstrap/DataHolder.java
+/home/naski/intellijProjects/lab/lab/src/main/java/mk/ukim/finki/wp/lab/model/Chef.java
+/home/naski/intellijProjects/lab/lab/src/main/java/mk/ukim/finki/wp/lab/model/Dish.java
+/home/naski/intellijProjects/lab/lab/src/main/java/mk/ukim/finki/wp/lab/repository/ChefRepository.java
+/home/naski/intellijProjects/lab/lab/src/main/java/mk/ukim/finki/wp/lab/repository/DishRepository.java
+/home/naski/intellijProjects/lab/lab/src/main/java/mk/ukim/finki/wp/lab/repository/implr/InMemoryChefRepository.java
+/home/naski/intellijProjects/lab/lab/src/main/java/mk/ukim/finki/wp/lab/repository/implr/InMemoryDishRepository.java
+/home/naski/intellijProjects/lab/lab/src/main/java/mk/ukim/finki/wp/lab/sevice/ChefService.java
+/home/naski/intellijProjects/lab/lab/src/main/java/mk/ukim/finki/wp/lab/sevice/DishService.java
+/home/naski/intellijProjects/lab/lab/src/main/java/mk/ukim/finki/wp/lab/sevice/impls/ChefServiceImpl.java
+/home/naski/intellijProjects/lab/lab/src/main/java/mk/ukim/finki/wp/lab/sevice/impls/DishServiceImpl.java
+/home/naski/intellijProjects/lab/lab/src/main/java/mk/ukim/finki/wp/lab/web/ChefDetailsServlet.java
+/home/naski/intellijProjects/lab/lab/src/main/java/mk/ukim/finki/wp/lab/web/ChefListServlet.java
+/home/naski/intellijProjects/lab/lab/src/main/java/mk/ukim/finki/wp/lab/web/DeleteDishServlet.java
+/home/naski/intellijProjects/lab/lab/src/main/java/mk/ukim/finki/wp/lab/web/DishServlet.java

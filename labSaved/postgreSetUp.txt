@@ -1,0 +1,154 @@
+❯ sudo systemctl status postgresql
+Place your finger on the fingerprint reader
+Unit postgresql.service could not be found.
+❯ sudo systemctl start postgresql.service
+Failed to start postgresql.service: Unit postgresql.service not found.
+❯ sudo dnf install postgresql-server postgresql
+Updating and loading repositories:
+ Fedora 43 - x86_64                                                                                                                                                                         100% |  35.4 KiB/s |  22.8 KiB |  00m01s
+ Fedora 43 - x86_64 - Updates                                                                                                                                                               100% |  74.8 KiB/s |  20.0 KiB |  00m00s
+Repositories loaded.
+Package                                                                       Arch              Version                                                                        Repository                                       Size
+Installing:
+ postgresql-server                                                            x86_64            18.1-1.fc43                                                                    updates                                      31.7 MiB
+Installing dependencies:
+ postgresql                                                                   x86_64            18.1-1.fc43                                                                    updates                                       8.3 MiB
+ postgresql-private-libs                                                      x86_64            18.1-1.fc43                                                                    updates                                     372.0 KiB
+
+Transaction Summary:
+ Installing:         3 packages
+
+Total size of inbound packages is 10 MiB. Need to download 10 MiB.
+After this operation, 40 MiB extra will be used (install 40 MiB, remove 0 B).
+Is this ok [y/N]: y
+[1/3] postgresql-private-libs-0:18.1-1.fc43.x86_64                                                                                                                                          100% | 237.6 KiB/s | 159.2 KiB |  00m01s
+[2/3] postgresql-0:18.1-1.fc43.x86_64                                                                                                                                                       100% | 485.7 KiB/s |   2.0 MiB |  00m04s
+[3/3] postgresql-server-0:18.1-1.fc43.x86_64                                                                                                                                                100% | 808.4 KiB/s |   7.5 MiB |  00m09s
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+[3/3] Total                                                                                                                                                                                 100% |   1.0 MiB/s |   9.6 MiB |  00m09s
+Running transaction
+[1/5] Verify package files                                                                                                                                                                  100% |  40.0   B/s |   3.0   B |  00m00s
+[2/5] Prepare transaction                                                                                                                                                                   100% |   4.0   B/s |   3.0   B |  00m01s
+[3/5] Installing postgresql-private-libs-0:18.1-1.fc43.x86_64                                                                                                                               100% |  17.3 MiB/s | 372.8 KiB |  00m00s
+[4/5] Installing postgresql-0:18.1-1.fc43.x86_64                                                                                                                                            100% |  35.3 MiB/s |   8.3 MiB |  00m00s
+>>> Running sysusers scriptlet: postgresql-server-0:18.1-1.fc43.x86_64                                                                                                                                                              
+>>> Finished sysusers scriptlet: postgresql-server-0:18.1-1.fc43.x86_64                                                                                                                                                             
+>>> Scriptlet output:                                                                                                                                                                                                               
+>>> Creating group 'postgres' with GID 26.                                                                                                                                                                                          
+>>> Creating user 'postgres' (PostgreSQL Server) with UID 26 and GID 26.                                                                                                                                                            
+>>>                                                                                                                                                                                                                                 
+[5/5] Installing postgresql-server-0:18.1-1.fc43.x86_64                                                                                                                                     100% |  13.2 MiB/s |  31.7 MiB |  00m02s
+Complete!
+❯ sudo postgresql-setup --initdb --unit postgresql
+ * Initializing database in '/var/lib/pgsql/data'
+ * Initialized, logs are in /var/lib/pgsql/initdb_postgresql.log
+❯ sudo systemctl enable --now postgresql
+Created symlink '/etc/systemd/system/multi-user.target.wants/postgresql.service' → '/usr/lib/systemd/system/postgresql.service'.
+❯ ss -tulpn | grep 5432
+
+tcp   LISTEN 0      200                                 127.0.0.1:5432       0.0.0.0:*                                               
+tcp   LISTEN 0      200                                     [::1]:5432          [::]:*                                               
+❯ sudo -iu postgres
+postgres@naski:~$ psql
+psql (18.1)
+Type "help" for help.
+
+postgres=# CREATE ROLE naski WITH LOGIN PASSWORD 'naski';
+CREATE DATABASE dishes OWNER naski;
+\q
+CREATE ROLE
+CREATE DATABASE
+postgres@naski:~$ exit
+logout
+❯ psql -h localhost -p 5432 -U naski -d dishes
+
+psql: error: connection to server at "localhost" (::1), port 5432 failed: FATAL:  Ident authentication failed for user "naski"
+❯ sudo -iu postgres
+postgres@naski:~$ psql -h localhost -p 5432 -U naski -d dishes
+psql: error: connection to server at "localhost" (::1), port 5432 failed: FATAL:  Ident authentication failed for user "naski"
+postgres@naski:~$ psql
+psql (18.1)
+Type "help" for help.
+
+postgres=# psql -h localhost -p 5432 -U naski -d dishes
+postgres-# help
+Use \? for help or press control-C to clear the input buffer.
+postgres-# /help
+postgres-# \help
+Available help:
+  ABORT                            ALTER SYSTEM                     CREATE FOREIGN DATA WRAPPER      CREATE USER MAPPING              DROP ROUTINE                     NOTIFY
+  ALTER AGGREGATE                  ALTER TABLE                      CREATE FOREIGN TABLE             CREATE VIEW                      DROP RULE                        PREPARE
+  ALTER COLLATION                  ALTER TABLESPACE                 CREATE FUNCTION                  DEALLOCATE                       DROP SCHEMA                      PREPARE TRANSACTION
+  ALTER CONVERSION                 ALTER TEXT SEARCH CONFIGURATION  CREATE GROUP                     DECLARE                          DROP SEQUENCE                    REASSIGN OWNED
+  ALTER DATABASE                   ALTER TEXT SEARCH DICTIONARY     CREATE INDEX                     DELETE                           DROP SERVER                      REFRESH MATERIALIZED VIEW
+  ALTER DEFAULT PRIVILEGES         ALTER TEXT SEARCH PARSER         CREATE LANGUAGE                  DISCARD                          DROP STATISTICS                  REINDEX
+  ALTER DOMAIN                     ALTER TEXT SEARCH TEMPLATE       CREATE MATERIALIZED VIEW         DO                               DROP SUBSCRIPTION                RELEASE SAVEPOINT
+  ALTER EVENT TRIGGER              ALTER TRIGGER                    CREATE OPERATOR                  DROP ACCESS METHOD               DROP TABLE                       RESET
+  ALTER EXTENSION                  ALTER TYPE                       CREATE OPERATOR CLASS            DROP AGGREGATE                   DROP TABLESPACE                  REVOKE
+  ALTER FOREIGN DATA WRAPPER       ALTER USER                       CREATE OPERATOR FAMILY           DROP CAST                        DROP TEXT SEARCH CONFIGURATION   ROLLBACK
+  ALTER FOREIGN TABLE              ALTER USER MAPPING               CREATE POLICY                    DROP COLLATION                   DROP TEXT SEARCH DICTIONARY      ROLLBACK PREPARED
+  ALTER FUNCTION                   ALTER VIEW                       CREATE PROCEDURE                 DROP CONVERSION                  DROP TEXT SEARCH PARSER          ROLLBACK TO SAVEPOINT
+  ALTER GROUP                      ANALYZE                          CREATE PUBLICATION               DROP DATABASE                    DROP TEXT SEARCH TEMPLATE        SAVEPOINT
+postgres-# 
+postgres-# exit
+Use \q to quit.
+postgres-# quit
+Use \q to quit.
+postgres-# \q
+postgres@naski:~$ sudo nano /var/lib/pgsql/data/pg_hba.conf
+
+We trust you have received the usual lecture from the local System
+Administrator. It usually boils down to these three things:
+
+    #1) Respect the privacy of others.
+    #2) Think before you type.
+    #3) With great power comes great responsibility.
+
+For security reasons, the password you type will not be visible.
+
+[sudo] password for postgres: 
+Sorry, try again.
+[sudo] password for postgres: 
+Sorry, try again.
+[sudo] password for postgres: 
+sudo: 3 incorrect password attempts
+postgres@naski:~$ sudo nano /var/lib/pgsql/data/pg_hba.conf
+
+We trust you have received the usual lecture from the local System
+Administrator. It usually boils down to these three things:
+
+    #1) Respect the privacy of others.
+    #2) Think before you type.
+    #3) With great power comes great responsibility.
+
+For security reasons, the password you type will not be visible.
+
+[sudo] password for postgres: 
+^C^C
+
+
+sudo: a password is required
+postgres@naski:~$ 
+postgres@naski:~$ 
+postgres@naski:~$ 
+❯ sudo nano /var/lib/pgsql/data/pg_hba.conf
+
+
+
+
+❯ sudo systemctl restart postgresql
+
+❯ sudo -iu postgres
+postgres@naski:~$ psql
+psql (18.1)
+Type "help" for help.
+
+postgres=# ALTER ROLE naski WITH PASSWORD 'naski';
+\q
+ALTER ROLE
+postgres@naski:~$ psql -h localhost -p 5432 -U naski -d dishes
+Password for user naski: 
+psql (18.1)
+Type "help" for help.
+
+dishes=> 

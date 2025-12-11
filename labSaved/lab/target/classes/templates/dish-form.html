@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Dish form</title>
+</head>
+<body>
+
+<h1 th:text="${dish.id} == null ? 'Add new dish' : 'Edit dish'">Dish form</h1>
+
+<form th:action="${action}" method="post">
+
+    <input type="hidden" name="id" th:value="${dish.id}"/>
+
+    <label>Dish ID:
+        <input type="text" name="dishId" th:value="${dish.dishId}" required/>
+    </label>
+    <br/>
+
+    <label>Name:
+        <input type="text" name="name" th:value="${dish.name}" required/>
+    </label>
+    <br/>
+
+    <label>Cuisine:
+        <input type="text" name="cuisine" th:value="${dish.cuisine}" required/>
+    </label>
+    <br/>
+
+    <label>Preparation Time (minutes):
+        <input type="number" min="0" name="preparationTime"
+               th:value="${dish.preparationTime}" required/>
+    </label>
+    <br/>
+
+    <label>Chef:</label>
+    <select name="chefId" required>
+        <option th:each="chef : ${chefs}"
+                th:value="${chef.id}"
+                th:text="${chef.firstName + ' ' + chef.lastName}"
+                th:selected="${dish.chef != null and chef.id == dish.chef.id}">
+        </option>
+    </select>
+    <br/><br/>
+
+    <button type="submit">Save</button>
+</form>
+
+<br/>
+<a th:href="@{/dishes}">Back to list</a>
+
+</body>
+</html>

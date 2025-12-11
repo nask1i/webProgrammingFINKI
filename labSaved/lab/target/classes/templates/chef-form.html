@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${chef.id} != null ? 'Edit Chef' : 'Add Chef'">Chef</title>
+</head>
+<body>
+<h1 th:text="${chef.id} != null ? 'Edit Chef' : 'Add Chef'">Chef</h1>
+
+<form th:action="@{/chefs/save}" th:object="${chef}" method="post">
+
+<!--   send id to edit-->
+    <input type="hidden" th:field="*{id}" th:if="${chef.id} != null"/>
+
+    <div>
+        <label>First name:</label>
+        <input type="text" th:field="*{firstName}" required/>
+    </div>
+
+    <div>
+        <label>Last name:</label>
+        <input type="text" th:field="*{lastName}" required/>
+    </div>
+
+    <div>
+        <label>Bio:</label>
+        <textarea th:field="*{bio}"></textarea>
+    </div>
+
+    <div>
+        <label>Gender:</label>
+        <select th:field="*{gender}">
+            <option th:each="g : ${genders}"
+                    th:value="${g}"
+                    th:text="${g}">
+            </option>
+        </select>
+    </div>
+
+    <br/>
+
+    <button type="submit">Save</button>
+    <a th:href="@{/chefs}">Cancel</a>
+
+</form>
+</body>
+</html>

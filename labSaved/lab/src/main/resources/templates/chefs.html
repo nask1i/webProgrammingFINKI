@@ -1,0 +1,46 @@
+<!-- src/main/resources/templates/chefs.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chefs</title>
+</head>
+<body>
+<h1>Chefs</h1>
+
+<a th:href="@{/chefs/add}">Add new chef</a>
+<br/><br/>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>Chef ID</th>
+        <th>First name</th>
+        <th>Last name</th>
+        <th>Gender</th>
+        <th>Bio</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="chef : ${chefs}">
+        <td th:text="${chef.id}">1</td>
+        <td th:text="${chef.firstName}">Name</td>
+        <td th:text="${chef.lastName}">Surname</td>
+        <td th:text="${chef.gender}">MALE</td>
+        <td th:text="${chef.bio}">Bio</td>
+        <td>
+            <a th:href="@{'/chefs/edit/' + ${chef.id}}">Edit</a>
+
+            <form th:action="@{'/chefs/delete/' + ${chef.id}}"
+                  method="post"
+                  style="display:inline;">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
